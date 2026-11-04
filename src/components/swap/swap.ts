@@ -24,6 +24,21 @@ export function previewFee(amountIn: number): number {
   return (amountIn * FEE_PERCENT) / 100;
 }
 
+// The amount field is a text input rather than type="number". A number input
+// accepts "-" and "e", and binding one to a number means an emptied field reads
+// back as 0 and re-renders as a "0" the user cannot backspace away — which then
+// makes the next keystrokes read "011".
+export function sanitizeAmountInput(raw: string): string {
+  // Digits and a single decimal point only: no sign, no exponent.
+  let s = raw.replace(/[^\d.]/g, "");
+  const firstDot = s.indexOf(".");
+  if (firstDot !== -1) {
+    s = s.slice(0, firstDot + 1) + s.slice(firstDot + 1).replace(/\./g, "");
+  }
+  // Collapse leading zeros, so "011" reads as "11" while "0" and "0.5" survive.
+  return s.replace(/^0+(?=\d)/, "");
+}
+
 export function isValidAmount(amountIn: number, d: Direction): boolean {
   if (!Number.isFinite(amountIn)) return false;
   const [min, max] = d === "BUY" ? [MIN_USDT, MAX_USDT] : [MIN_STT, MAX_STT];

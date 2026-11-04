@@ -1,11 +1,10 @@
 import { useEffect } from "react";
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import {
   useSilverPriceStore,
   getFormattedAPY,
 } from "../store/silverPriceStore";
-
-const WAITLIST_URL = "https://forms.gle/2E73WEAJfgEFUngU6";
 
 // Subtle film grain — gives the video a cinematic, graded texture.
 const GRAIN =
@@ -130,17 +129,15 @@ export default function HeroV2() {
           <p className="text-[clamp(1.05rem,2.4vw,1.6rem)] font-light text-silver-200">
             Silver On-chain, fully backed
           </p>
-          <a
-            href={WAITLIST_URL}
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            to="/swap"
             className="group inline-flex shrink-0 items-center gap-2.5 rounded-full bg-white px-9 py-4 text-base font-semibold text-black shadow-[0_10px_50px_-12px_rgba(255,255,255,0.55)] transition-transform duration-300 hover:scale-[1.04]"
           >
-            Join Waitlist
+            Swap STT
             <svg className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M9 5l7 7-7 7" />
             </svg>
-          </a>
+          </Link>
         </motion.div>
       </div>
 

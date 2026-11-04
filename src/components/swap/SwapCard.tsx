@@ -8,6 +8,7 @@ import {
   encodeTransfer,
   isValidAmount,
   outLabel,
+  sanitizeAmountInput,
   tokenIn,
   tokenLabel,
   type Direction,
@@ -31,7 +32,9 @@ export default function SwapCard({
   const wallet = wallets[0];
 
   const [direction, setDirection] = useState<Direction>("BUY");
-  const [amount, setAmount] = useState(10);
+  // Held as text so the field can be emptied; `amount` is the derived number.
+  const [amountText, setAmountText] = useState("10");
+  const amount = useMemo(() => (amountText === "" ? NaN : Number(amountText)), [amountText]);
   const [quote, setQuote] = useState<Quote | null>(null);
   const [quoting, setQuoting] = useState(false);
   const [phase, setPhase] = useState<Phase>("idle");
@@ -44,6 +47,9 @@ export default function SwapCard({
   useEffect(() => {
     if (!valid) {
       setQuote(null);
+      // Without this the button stays on "Fetching quote..." forever when an
+      // in-flight quote is followed by an amount that fails validation.
+      setQuoting(false);
       return;
     }
     let cancelled = false;
@@ -73,7 +79,7 @@ export default function SwapCard({
   const flip = useCallback(() => {
     setDirection((d) => {
       const next: Direction = d === "BUY" ? "SELL" : "BUY";
-      setAmount(next === "BUY" ? 10 : 1);
+      setAmountText(next === "BUY" ? "10" : "1");
       return next;
     });
     setQuote(null);
@@ -217,11 +223,12 @@ export default function SwapCard({
                   </div>
 
                   <input
-                    type="number"
+                    type="text"
                     inputMode="decimal"
-                    value={amount}
+                    autoComplete="off"
+                    value={amountText}
                     disabled={busy}
-                    onChange={(e) => setAmount(Number(e.target.value))}
+                    onChange={(e) => setAmountText(sanitizeAmountInput(e.target.value))}
                     className="mt-4 w-full rounded-lg border border-white/10 bg-background-primary px-4 py-3 text-3xl font-semibold tabular-nums tracking-tight text-white focus:border-brand-blue focus:outline-none"
                   />
                   {limits && (
