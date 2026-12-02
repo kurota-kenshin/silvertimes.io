@@ -14,6 +14,10 @@ const ETHERSCAN_TOKEN_URL = `https://etherscan.io/token/${STT_CONTRACT}`;
 // and everything older collapses into the compact archive list below it.
 const porStatements: { period: string; href: string }[] = [
   {
+    period: "October 2026",
+    href: "/docs/SilverTimes_Transparency_Report_STT-TR-2026-OCT.pdf",
+  },
+  {
     period: "September 2026",
     href: "/docs/SilverTimes_Transparency_Report_STT-TR-2026-SEP.pdf",
   },
